@@ -26,7 +26,7 @@ for (const width of [375, 390]) {
     await demoId.fill("NV-999");
     await page.getByRole("button", { name: "Open profile" }).click();
     await expect(page.getByText(/No demo profile matches that ID/)).toBeVisible();
-    await demoId.fill(" nv-079 ");
+    await demoId.fill(width === 375 ? "nv 079" : " NV079 ");
     await demoId.press("Enter");
     await expect(page.getByRole("heading", { name: "Hi, Demo Employee 079." })).toBeVisible();
     await checkWidth(page);

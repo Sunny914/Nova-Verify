@@ -15,12 +15,14 @@ export default function FindProfile() {
 
   function openProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const id = employeeId.trim().toUpperCase();
-    if (!id) {
+    const enteredId = employeeId.trim();
+    if (!enteredId) {
       setError("Enter a demo employee ID, such as NV-079.");
       return;
     }
-    if (!employees.some(employee => employee.employeeId === id)) {
+    const match = /^NV\s*-?\s*(\d{3})$/i.exec(enteredId);
+    const id = match ? `NV-${match[1]}` : null;
+    if (!id || !employees.some(employee => employee.employeeId === id)) {
       setError("No demo profile matches that ID. Try NV-079 or choose a sample below.");
       return;
     }
@@ -40,7 +42,8 @@ export default function FindProfile() {
             setEmployeeId(event.target.value);
             setError("");
           }} placeholder="NV-079" autoComplete="off" autoCapitalize="characters" spellCheck={false}
-            required aria-invalid={!!error} aria-describedby={error ? "demo-employee-id-error" : undefined} />
+            required aria-invalid={!!error} aria-describedby={error ? "demo-employee-id-error" : "demo-employee-id-hint"} />
+          <p className="quiet mt-2" id="demo-employee-id-hint">You can type NV-079 or nv 079.</p>
           {error && <p className="error-text" id="demo-employee-id-error" role="alert">{error}</p>}
         </div>
         <div className="flow-actions">

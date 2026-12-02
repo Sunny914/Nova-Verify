@@ -163,7 +163,7 @@ export function VerificationFlow({ employeeId }: { employeeId: string }) {
             <input type="date" id="dob" min="1900-01-01" max={today} value={details.dateOfBirth} onChange={event => editPerson("dateOfBirth", event.target.value)} required aria-invalid={!!errors.dateOfBirth} aria-describedby={errors.dateOfBirth ? "dob-error" : undefined} />
           </Field>
         </div>
-        <div className="quiet inline-note"><LockKeyhole size={16} /> Employee ID and department come from the selected profile and are read-only.</div>
+        <div className="quiet inline-note"><LockKeyhole size={16} /> HR manages your employee ID and department. If your department is wrong, ask HR to update it before confirming.</div>
         <Link href="/verify" className="text-link">Choose a different demo profile</Link>
         <div className="flow-actions"><button type="button" className="button secondary" onClick={() => go(0)}><ArrowLeft size={16} /> Back</button><button className="button primary">Continue <ArrowRight size={17} /></button></div>
       </form>}
