@@ -20,7 +20,7 @@ export function Header() {
     <div className="shell header-inner">
       <Brand />
       <nav className="top-nav" aria-label="Main navigation">
-        <Link href="/verify/NV-079" aria-current={path.startsWith("/verify") ? "page" : undefined}>Employee demo</Link>
+        <Link href="/verify" aria-current={path.startsWith("/verify") ? "page" : undefined}>Employee demo</Link>
         <Link href="/hr" className="nav-hr" aria-current={path === "/hr" ? "page" : undefined}>HR dashboard <ArrowUpRight size={15} /></Link>
       </nav>
     </div>

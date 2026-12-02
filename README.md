@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The landing page links to the employee and HR demos.
+Open `http://localhost:3000`. Select **Verify my details** and enter a synthetic employee ID such as `NV-079`, or choose a sample profile. The ID and department are read-only in the profile. The landing page also links to the HR dashboard.
 
 | Profile | What to try |
 | --- | --- |

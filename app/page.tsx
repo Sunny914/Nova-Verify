@@ -25,7 +25,7 @@ export default function Home() {
           <h1>Is your family<br /><em>covered?</em></h1>
           <p className="hero-text">Take 60 seconds to review your personal and family details before your new health insurance begins.</p>
           <div className="hero-actions">
-            <Link href="/verify/NV-079" className="button primary">Verify my details <ArrowRight size={18} /></Link>
+            <Link href="/verify" className="button primary">Verify my details <ArrowRight size={18} /></Link>
             <Link href="/hr" className="button secondary"><LayoutDashboard size={17} /> Open HR dashboard</Link>
           </div>
           <p className="hero-note"><Clock3 size={15} /> About 60 seconds <span /> <Check size={15} /> No account needed for the demo</p>

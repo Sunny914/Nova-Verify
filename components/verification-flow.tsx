@@ -55,7 +55,7 @@ export function VerificationFlow({ employeeId }: { employeeId: string }) {
 
   if (!employee) return <div className="flow-shell"><section className="panel splash">
     <span className="icon-tile"><CircleAlert /></span><h1>Profile unavailable</h1>
-    <p>This link does not match a synthetic employee profile.</p><Link href="/#demo-profiles" className="button primary">Choose a demo profile <ArrowRight size={17} /></Link>
+    <p>This link does not match a synthetic employee profile.</p><Link href="/verify" className="button primary">Choose a demo profile <ArrowRight size={17} /></Link>
   </section></div>;
 
   const person = employee;
@@ -163,7 +163,8 @@ export function VerificationFlow({ employeeId }: { employeeId: string }) {
             <input type="date" id="dob" min="1900-01-01" max={today} value={details.dateOfBirth} onChange={event => editPerson("dateOfBirth", event.target.value)} required aria-invalid={!!errors.dateOfBirth} aria-describedby={errors.dateOfBirth ? "dob-error" : undefined} />
           </Field>
         </div>
-        <div className="quiet inline-note"><LockKeyhole size={16} /> Employee ID and department are managed by HR.</div>
+        <div className="quiet inline-note"><LockKeyhole size={16} /> Employee ID and department come from the selected profile and are read-only.</div>
+        <Link href="/verify" className="text-link">Choose a different demo profile</Link>
         <div className="flow-actions"><button type="button" className="button secondary" onClick={() => go(0)}><ArrowLeft size={16} /> Back</button><button className="button primary">Continue <ArrowRight size={17} /></button></div>
       </form>}
 
